@@ -31,6 +31,8 @@ window.I18N = {
     "hero.stat2label": "Projects delivered",
     "hero.stat3num": "100%",
     "hero.stat3label": "Custom-made to order",
+    "hero.badge": "Precision-welded, built to last",
+    "a11y.skip": "Skip to content",
 
     "marquee.item1": "Gates",
     "marquee.item2": "Doors",
@@ -180,6 +182,8 @@ window.I18N = {
     "hero.stat2label": "የተጠናቀቁ ፕሮጀክቶች",
     "hero.stat3num": "100%",
     "hero.stat3label": "በትዕዛዝ የሚሰራ",
+    "hero.badge": "በጥንቃቄ የተበየደ፣ ለረጅም ጊዜ የሚቆይ",
+    "a11y.skip": "ወደ ይዘት ዝለል",
 
     "marquee.item1": "ጌቶች",
     "marquee.item2": "በሮች",
@@ -329,6 +333,8 @@ window.I18N = {
     "hero.stat2label": "Pirojektoota xumuraman",
     "hero.stat3num": "100%",
     "hero.stat3label": "Ajaja irratti hundaa'e",
+    "hero.badge": "Ogummaadhaan waldeeffame, kan waaraa turu",
+    "a11y.skip": "Gara qabiyyeetti utaali",
 
     "marquee.item1": "Karraa",
     "marquee.item2": "Balbala",

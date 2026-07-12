@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <a href="#home" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
   <!-- ===== Top bar ===== -->
   <div class="topbar">
     <div class="container topbar__inner">
@@ -95,20 +96,13 @@
             <li><strong data-i18n="hero.stat3num">100%</strong><span data-i18n="hero.stat3label">Custom-made to order</span></li>
           </ul>
         </div>
-        <div class="hero__panel" aria-hidden="true">
+        <div class="hero__panel">
           <div class="hero__card">
-            <svg viewBox="0 0 200 240" class="hero__gate">
-              <rect x="8" y="8" width="184" height="224" rx="6" class="g-frame"/>
-              <line x1="100" y1="16" x2="100" y2="224" class="g-line"/>
-              <g class="g-bars">
-                <line x1="30" y1="20" x2="30" y2="220"/><line x1="52" y1="20" x2="52" y2="220"/>
-                <line x1="74" y1="20" x2="74" y2="220"/><line x1="126" y1="20" x2="126" y2="220"/>
-                <line x1="148" y1="20" x2="148" y2="220"/><line x1="170" y1="20" x2="170" y2="220"/>
-              </g>
-              <path d="M20 120 Q100 70 180 120" class="g-arc"/>
-              <path d="M20 140 Q100 190 180 140" class="g-arc"/>
-              <circle cx="100" cy="120" r="12" class="g-dot"/>
-            </svg>
+            <img src="assets/img/hero-workshop.jpg" alt="Metal fabricator grinding a modern steel gate, sending up a shower of sparks in the workshop" width="1024" height="1536" fetchpriority="high" />
+            <span class="hero__badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/></svg>
+              <span data-i18n="hero.badge">Precision-welded, built to last</span>
+            </span>
           </div>
         </div>
       </div>
@@ -193,36 +187,36 @@
 
         <div class="gallery" id="gallery">
           <!-- items injected/decorated via JS; static fallback below -->
-          <figure class="gallery__item" data-cat="gates" data-swatch="1">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="gates">
+            <div class="gallery__img"><img src="assets/img/gate-sliding.jpg" alt="Modern matte-black steel sliding gate at a contemporary home entrance" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterGates">Gates</span><span data-i18n="products.item.gate1">Modern Sliding Gate</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="railings" data-swatch="2">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="railings">
+            <div class="gallery__img"><img src="assets/img/railing-balcony.jpg" alt="Sleek black steel balcony railing overlooking greenery" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterRailings">Railings</span><span data-i18n="products.item.rail1">Balcony Railing</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="doors" data-swatch="3">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="doors">
+            <div class="gallery__img"><img src="assets/img/door-security.jpg" alt="Modern black steel security door with a stainless-steel handle" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterDoors">Doors</span><span data-i18n="products.item.door1">Steel Security Door</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="windows" data-swatch="4">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="windows">
+            <div class="gallery__img"><img src="assets/img/window-casement.jpg" alt="Black steel-framed casement windows on a contemporary facade" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterWindows">Windows</span><span data-i18n="products.item.win1">Casement Window Frame</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="grills" data-swatch="5">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="grills">
+            <div class="gallery__img"><img src="assets/img/grill-security.jpg" alt="Decorative black steel security grill with a geometric pattern" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterGrills">Grills</span><span data-i18n="products.item.grill1">Decorative Security Grill</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="gates" data-swatch="6">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="gates">
+            <div class="gallery__img"><img src="assets/img/gate-swing.jpg" alt="Modern black steel swing gate with horizontal slats on a driveway" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterGates">Gates</span><span data-i18n="products.item.gate2">Automatic Swing Gate</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="railings" data-swatch="7">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="railings">
+            <div class="gallery__img"><img src="assets/img/staircase-modern.jpg" alt="Modern floating staircase with black steel structure and wooden treads" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterRailings">Railings</span><span data-i18n="products.item.rail2">Modern Staircase</span></figcaption>
           </figure>
-          <figure class="gallery__item" data-cat="doors" data-swatch="8">
-            <div class="gallery__img"></div>
+          <figure class="gallery__item" data-cat="doors">
+            <div class="gallery__img"><img src="assets/img/door-double.jpg" alt="Modern double entry steel door in matte black with tall handles" loading="lazy" width="1536" height="1024" /></div>
             <figcaption><span class="tag" data-i18n="products.filterDoors">Doors</span><span data-i18n="products.item.door2">Double Entry Door</span></figcaption>
           </figure>
         </div>
