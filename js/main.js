@@ -10,6 +10,7 @@
   var I18N = window.I18N || {};
   var SUPPORTED = ["en", "am", "om"];
   var STORAGE_KEY = "mmw-lang";
+  var WA_NUMBER = "251000000000"; // TODO: replace with real WhatsApp number (country code + number, no +)
 
   /* ---------- i18n ---------- */
   function t(lang, key) {
@@ -39,6 +40,12 @@
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       var val = t(lang, el.getAttribute("data-i18n-ph"));
       if (val != null) el.setAttribute("placeholder", val);
+    });
+
+    // aria-labels
+    document.querySelectorAll("[data-i18n-al]").forEach(function (el) {
+      var val = t(lang, el.getAttribute("data-i18n-al"));
+      if (val != null) el.setAttribute("aria-label", val);
     });
 
     // toggle active button
@@ -227,6 +234,23 @@
       return ok;
     }
 
+    function field(n) { return form.elements[n] ? form.elements[n].value.trim() : ""; }
+
+    function buildWaText() {
+      var L = function (k) { return t(lang(), k); };
+      var sel = form.elements.service;
+      var svcTxt = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : field("service");
+      var parts = [L("form.waIntro")];
+      parts.push(L("form.name") + ": " + field("name"));
+      parts.push(L("form.phone") + ": " + field("phone"));
+      if (field("email")) parts.push(L("form.email") + ": " + field("email"));
+      parts.push(L("form.service") + ": " + svcTxt);
+      if (field("location")) parts.push(L("form.location") + ": " + field("location"));
+      if (field("dimensions")) parts.push(L("form.dimensions") + ": " + field("dimensions"));
+      parts.push(L("form.message") + ": " + field("message"));
+      return parts.join("\n");
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (status) { status.textContent = ""; status.className = "form__status"; }
@@ -239,9 +263,141 @@
       form.reset();
     });
 
+    var wa = document.getElementById("waSend");
+    if (wa) {
+      wa.addEventListener("click", function () {
+        if (status) { status.textContent = ""; status.className = "form__status"; }
+        if (!validate()) return;
+        var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildWaText());
+        window.open(url, "_blank", "noopener");
+        if (status) {
+          status.textContent = t(lang(), "form.waOpened");
+          status.classList.add("is-ok");
+        }
+      });
+    }
+
     form.querySelectorAll("input, textarea").forEach(function (el) {
       el.addEventListener("input", function () { clearError(el); });
     });
+  }
+
+  /* ---------- Request-a-quote buttons (prefill + scroll) ---------- */
+  function initQuoteButtons() {
+    var select = document.getElementById("service");
+    document.querySelectorAll("button[data-service]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var svc = btn.getAttribute("data-service");
+        if (select && svc) select.value = svc;
+        var contact = document.getElementById("contact");
+        if (contact) contact.scrollIntoView({ behavior: "smooth" });
+        var name = document.getElementById("name");
+        if (name) setTimeout(function () { name.focus(); }, 500);
+      });
+    });
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  function initLightbox() {
+    var lb = document.getElementById("lightbox");
+    if (!lb) return;
+    var img = document.getElementById("lightboxImg");
+    var cap = document.getElementById("lightboxCaption");
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+    if (!img || !triggers.length) return;
+
+    var list = [];
+    var current = 0;
+    var lastFocus = null;
+
+    function visibleTriggers() {
+      return triggers.filter(function (b) {
+        var fig = b.closest(".gallery__item");
+        return !fig || !fig.classList.contains("is-hidden");
+      });
+    }
+    function render(idx) {
+      if (!list.length) return;
+      current = (idx + list.length) % list.length;
+      var btn = list[current];
+      var im = btn.querySelector("img");
+      var fig = btn.closest(".gallery__item");
+      var name = fig ? fig.querySelector(".gallery__name") : null;
+      img.src = im ? (im.currentSrc || im.src) : "";
+      img.alt = im ? im.alt : "";
+      cap.textContent = name ? name.textContent : (im ? im.alt : "");
+    }
+    function open(btn) {
+      list = visibleTriggers();
+      var idx = list.indexOf(btn);
+      lastFocus = document.activeElement;
+      render(idx < 0 ? 0 : idx);
+      lb.hidden = false;
+      document.body.classList.add("no-scroll");
+      var closeBtn = lb.querySelector("[data-lightbox-close]");
+      if (closeBtn) closeBtn.focus();
+    }
+    function close() {
+      lb.hidden = true;
+      document.body.classList.remove("no-scroll");
+      img.src = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    triggers.forEach(function (btn) {
+      btn.addEventListener("click", function () { open(btn); });
+    });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    var closeEl = lb.querySelector("[data-lightbox-close]");
+    var prevEl = lb.querySelector("[data-lightbox-prev]");
+    var nextEl = lb.querySelector("[data-lightbox-next]");
+    if (closeEl) closeEl.addEventListener("click", close);
+    if (prevEl) prevEl.addEventListener("click", function () { render(current - 1); });
+    if (nextEl) nextEl.addEventListener("click", function () { render(current + 1); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") render(current - 1);
+      else if (e.key === "ArrowRight") render(current + 1);
+    });
+  }
+
+  /* ---------- Testimonials carousel ---------- */
+  function initCarousel() {
+    var root = document.getElementById("testimonialCarousel");
+    if (!root) return;
+    var track = root.querySelector("[data-carousel-track]");
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".carousel__slide"));
+    var dotsWrap = root.querySelector("[data-carousel-dots]");
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    if (!track || slides.length < 2) return;
+
+    var index = 0;
+    var dots = [];
+    if (dotsWrap) {
+      slides.forEach(function (_, i) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.className = "carousel__dot";
+        d.setAttribute("aria-label", "Slide " + (i + 1));
+        d.addEventListener("click", function () { go(i); });
+        dotsWrap.appendChild(d);
+        dots.push(d);
+      });
+    }
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-index * 100) + "%)";
+      dots.forEach(function (d, di) { d.classList.toggle("is-active", di === index); });
+    }
+    if (prev) prev.addEventListener("click", function () { go(index - 1); });
+    if (next) next.addEventListener("click", function () { go(index + 1); });
+    go(0);
+
+    var timer = setInterval(function () { go(index + 1); }, 6000);
+    root.addEventListener("mouseenter", function () { clearInterval(timer); });
+    root.addEventListener("focusin", function () { clearInterval(timer); });
   }
 
   /* ---------- Year ---------- */
@@ -260,6 +416,9 @@
     initReveal();
     initToTop();
     initForm();
+    initQuoteButtons();
+    initLightbox();
+    initCarousel();
     initYear();
   });
 })();
